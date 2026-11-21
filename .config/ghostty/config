@@ -7,3 +7,4 @@ confirm-close-surface = false
 shell-integration = fish
 window-decoration = false
 resize-overlay = never
+window-theme = ghostty
