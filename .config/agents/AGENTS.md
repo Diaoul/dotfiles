@@ -10,7 +10,8 @@ reader could derive it from the code below, delete it.
   message or pull request description.
 - Stay local: why this code is the way it is, not the wider system (who calls
   it, what depends on it, why the component exists). That goes stale unnoticed.
-- One line by default: a summary, plus at most one sentence of why.
+- One line by default: the constraint and the one thing that makes it
+  non-obvious.
 
 # Vocabulary
 
