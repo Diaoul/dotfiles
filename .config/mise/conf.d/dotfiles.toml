@@ -1,6 +1,6 @@
 # Tools for the dotfiles git hooks (~/.lefthook.toml), shared with CI.
 [tools]
-lefthook = "2.3.1"
+lefthook = "2.3.2"
 actionlint = "1.7.12"
 betterleaks = "1.10.1"
 ruff = "0.17.6"
