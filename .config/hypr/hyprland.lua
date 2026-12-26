@@ -218,6 +218,35 @@ hl.window_rule({
     size  = { 1080, 920 },
 })
 
+-- Firefox asks to maximize its extension windows, and a maximized window refuses resize
+hl.window_rule({
+    name           = "firefox-no-maximize",
+    match          = { class = "firefox" },
+    suppress_event = "maximize",
+})
+
+-- Firefox titles extension windows ~100 ms after mapping them: float every new window, then tile
+-- the ones that are not Bitwarden's
+hl.window_rule({
+    name   = "firefox-new-window",
+    match  = { class = "firefox", title = "Mozilla Firefox" },
+    float  = true,
+    size   = { 480, 720 },
+    center = true,
+})
+
+hl.on("window.open", function(win)
+    if win.class ~= "firefox" or win.title ~= "Mozilla Firefox" then return end
+    local address = win.address
+    hl.timer(function()
+        for _, w in ipairs(hl.get_windows()) do
+            if w.address == address and not w.title:find("Extension: (Bitwarden", 1, true) then
+                hl.dispatch(hl.dsp.window.float({ action = "disable", window = w }))
+            end
+        end
+    end, { timeout = 300, type = "oneshot" })
+end)
+
 --
 -- Layer Rules --
 --
