@@ -3,5 +3,3 @@ export HYPRCURSOR_SIZE=32
 # XWayland and other non-hyprcursor clients
 export XCURSOR_THEME=BreezeX-RosePine-Linux
 export XCURSOR_SIZE=32
-# 0.57 rtkit SCHED_RR + 200ms RLIMIT_RTTIME gets the compositor SIGKILLed on slow DRM ioctls (hyprwm/Hyprland#16648)
-export HYPRLAND_NO_RT=1
