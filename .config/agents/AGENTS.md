@@ -55,3 +55,17 @@ Lead with the answer or the action; no preamble, recap or sign-off.
   if nothing checks it, say so.
 - Ask before what is hard to undo: rewriting published history, deleting data
   or state.
+
+# Shared memory
+
+The `hindsight` MCP server is a memory shared with Hermes and the other agents
+on this machine.
+
+- Before a task about the house, the cluster, the network or the user's setup,
+  `recall` it.
+- `retain` a fact that would still matter in a month: a decision and its reason,
+  how something is set up, a preference the user stated, a root cause found.
+  One fact per call, with enough context to stand alone.
+- Never `retain` secrets, progress, test results, file contents, or anything a
+  file, git history or a live command can answer.
+- When a session decided something durable, end it with one `retain` sweep.
